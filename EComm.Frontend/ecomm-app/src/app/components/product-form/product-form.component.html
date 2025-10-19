@@ -1,0 +1,93 @@
+<div class="container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+    <div class="form-group">
+      <label for="name">Product Name *</label>
+      <input
+        type="text"
+        id="name"
+        formControlName="name"
+        class="form-control"
+        [class.invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+      <div class="error-text" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+        Product name is required (minimum 2 characters)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description *</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        class="form-control"
+        rows="4"
+        [class.invalid]="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+      </textarea>
+      <div class="error-text" *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+        Description is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Price *</label>
+      <input
+        type="number"
+        id="price"
+        formControlName="price"
+        class="form-control"
+        step="0.01"
+        [class.invalid]="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+      <div class="error-text" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+        Price must be greater than or equal to 0
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="stockQuantity">Stock Quantity *</label>
+      <input
+        type="number"
+        id="stockQuantity"
+        formControlName="stockQuantity"
+        class="form-control"
+        [class.invalid]="productForm.get('stockQuantity')?.invalid && productForm.get('stockQuantity')?.touched">
+      <div class="error-text" *ngIf="productForm.get('stockQuantity')?.invalid && productForm.get('stockQuantity')?.touched">
+        Stock quantity must be greater than or equal to 0
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="categoryId">Category ID *</label>
+      <input
+        type="number"
+        id="categoryId"
+        formControlName="categoryId"
+        class="form-control"
+        [class.invalid]="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+      <div class="error-text" *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+        Category ID is required
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ isEditMode ? 'Update Product' : 'Create Product' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="loading">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="header">
+    <h1>Product List</h1>
+    <button class="btn btn-primary" routerLink="/products/new">Add New Product</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading products...</div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && products.length === 0" class="no-products">
+    No products found. Click "Add New Product" to create one.
+  </div>
+
+  <table *ngIf="!loading && products.length > 0" class="product-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Category</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.price | currency }}</td>
+        <td>{{ product.stockQuantity }}</td>
+        <td>{{ product.categoryName || 'N/A' }}</td>
+        <td class="actions">
+          <button class="btn btn-info" [routerLink]="['/products', product.id]">View</button>
+          <button class="btn btn-warning" [routerLink]="['/products/edit', product.id]">Edit</button>
+          <button class="btn btn-danger" (click)="deleteProduct(product.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
